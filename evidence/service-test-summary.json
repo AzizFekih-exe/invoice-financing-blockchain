@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "identitiesVerified": 4,
+  "validTransactions": 9,
+  "rejectedTransactions": 3,
+  "originalInvoicesPreserved": 4,
+  "settledInvoice": "INV-108",
+  "financingBank": "BANK-B",
+  "disputedInvoice": "INV-109"
+}

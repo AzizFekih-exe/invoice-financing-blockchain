@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "unitTestsPassed": 42,
+  "unitTestsFailed": 0,
+  "securityTestGroupsPassed": 7,
+  "prohibitedOperationsPrevented": 14,
+  "endorsementRejections": 13,
+  "mvccInvalidations": 1,
+  "verifiedInvoices": 4,
+  "validBusinessTransactions": 18,
+  "blockchainHeight": 25
+}

@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "blockchainHeight": 25,
+  "sharedReadVersion": {
+    "block_num": 22,
+    "tx_num": 0
+  },
+  "transactionVerification": [
+    {
+      "organization": "Org1MSP",
+      "bank": "BANK-A",
+      "blockNumber": 23,
+      "validationCode": 0,
+      "validationStatus": "VALID"
+    },
+    {
+      "organization": "Org1MSP",
+      "bank": "BANK-B",
+      "blockNumber": 24,
+      "validationCode": 11,
+      "validationStatus": "MVCC_READ_CONFLICT"
+    },
+    {
+      "organization": "Org2MSP",
+      "bank": "BANK-A",
+      "blockNumber": 23,
+      "validationCode": 0,
+      "validationStatus": "VALID"
+    },
+    {
+      "organization": "Org2MSP",
+      "bank": "BANK-B",
+      "blockNumber": 24,
+      "validationCode": 11,
+      "validationStatus": "MVCC_READ_CONFLICT"
+    }
+  ]
+}

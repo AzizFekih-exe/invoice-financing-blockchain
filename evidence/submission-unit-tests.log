@@ -1,0 +1,266 @@
+
+> invoice-financing-chaincode@1.0.0 test
+> node --test --test-reporter=tap
+
+TAP version 13
+# Subtest: UT-01: Retrieve supplier identity
+ok 1 - UT-01: Retrieve supplier identity
+  ---
+  duration_ms: 2.112542
+  type: 'test'
+  ...
+# Subtest: UT-02: Register and read a valid invoice
+ok 2 - UT-02: Register and read a valid invoice
+  ---
+  duration_ms: 1.118584
+  type: 'test'
+  ...
+# Subtest: UT-03: Reject duplicate invoice registration
+ok 3 - UT-03: Reject duplicate invoice registration
+  ---
+  duration_ms: 0.786925
+  type: 'test'
+  ...
+# Subtest: UT-04: Reject buyer invoice registration
+ok 4 - UT-04: Reject buyer invoice registration
+  ---
+  duration_ms: 0.202304
+  type: 'test'
+  ...
+# Subtest: UT-05: Reject negative invoice amount
+ok 5 - UT-05: Reject negative invoice amount
+  ---
+  duration_ms: 0.166867
+  type: 'test'
+  ...
+# Subtest: UT-06: Reject invalid due date
+ok 6 - UT-06: Reject invalid due date
+  ---
+  duration_ms: 0.23665
+  type: 'test'
+  ...
+# Subtest: UT-07: Reject incorrect MSP identity
+ok 7 - UT-07: Reject incorrect MSP identity
+  ---
+  duration_ms: 0.180362
+  type: 'test'
+  ...
+# Subtest: UT-08: Buyer confirms invoice
+ok 8 - UT-08: Buyer confirms invoice
+  ---
+  duration_ms: 0.613104
+  type: 'test'
+  ...
+# Subtest: UT-09: Reject supplier confirmation
+ok 9 - UT-09: Reject supplier confirmation
+  ---
+  duration_ms: 0.395772
+  type: 'test'
+  ...
+# Subtest: UT-10: Reject bank confirmation
+ok 10 - UT-10: Reject bank confirmation
+  ---
+  duration_ms: 0.390031
+  type: 'test'
+  ...
+# Subtest: UT-11: Reject repeated confirmation
+ok 11 - UT-11: Reject repeated confirmation
+  ---
+  duration_ms: 0.36865
+  type: 'test'
+  ...
+# Subtest: UT-12: Buyer disputes invoice
+ok 12 - UT-12: Buyer disputes invoice
+  ---
+  duration_ms: 0.350165
+  type: 'test'
+  ...
+# Subtest: UT-13: Reject disputed invoice confirmation
+ok 13 - UT-13: Reject disputed invoice confirmation
+  ---
+  duration_ms: 0.307835
+  type: 'test'
+  ...
+# Subtest: UT-14: Reject financing of disputed invoice
+ok 14 - UT-14: Reject financing of disputed invoice
+  ---
+  duration_ms: 0.314397
+  type: 'test'
+  ...
+# Subtest: UT-15: Request financing for confirmed invoice
+ok 15 - UT-15: Request financing for confirmed invoice
+  ---
+  duration_ms: 0.349945
+  type: 'test'
+  ...
+# Subtest: UT-16: Reject unconfirmed invoice financing
+ok 16 - UT-16: Reject unconfirmed invoice financing
+  ---
+  duration_ms: 0.258351
+  type: 'test'
+  ...
+# Subtest: UT-17: Reject buyer financing request
+ok 17 - UT-17: Reject buyer financing request
+  ---
+  duration_ms: 0.294249
+  type: 'test'
+  ...
+# Subtest: UT-18: Reject repeated financing request
+ok 18 - UT-18: Reject repeated financing request
+  ---
+  duration_ms: 0.428624
+  type: 'test'
+  ...
+# Subtest: UT-19: Reject approval without financing request
+ok 19 - UT-19: Reject approval without financing request
+  ---
+  duration_ms: 0.481725
+  type: 'test'
+  ...
+# Subtest: UT-20: Bank A approves eligible financing
+ok 20 - UT-20: Bank A approves eligible financing
+  ---
+  duration_ms: 0.321321
+  type: 'test'
+  ...
+# Subtest: UT-21: Bank B can approve eligible financing
+ok 21 - UT-21: Bank B can approve eligible financing
+  ---
+  duration_ms: 0.342771
+  type: 'test'
+  ...
+# Subtest: UT-22: Prevent double financing and preserve invoice state
+ok 22 - UT-22: Prevent double financing and preserve invoice state
+  ---
+  duration_ms: 0.786985
+  type: 'test'
+  ...
+# Subtest: UT-23: Reject invalid financing amounts
+ok 23 - UT-23: Reject invalid financing amounts
+  ---
+  duration_ms: 0.778168
+  type: 'test'
+  ...
+# Subtest: UT-24: Reject supplier financing approval
+ok 24 - UT-24: Reject supplier financing approval
+  ---
+  duration_ms: 0.490642
+  type: 'test'
+  ...
+# Subtest: UT-25: Financing bank records disbursement
+ok 25 - UT-25: Financing bank records disbursement
+  ---
+  duration_ms: 0.468389
+  type: 'test'
+  ...
+# Subtest: UT-26: Reject disbursement by another bank
+ok 26 - UT-26: Reject disbursement by another bank
+  ---
+  duration_ms: 0.261968
+  type: 'test'
+  ...
+# Subtest: UT-27: Reject repeated disbursement
+ok 27 - UT-27: Reject repeated disbursement
+  ---
+  duration_ms: 0.322773
+  type: 'test'
+  ...
+# Subtest: UT-28: Reject payment before approved funds are disbursed
+ok 28 - UT-28: Reject payment before approved funds are disbursed
+  ---
+  duration_ms: 0.514307
+  type: 'test'
+  ...
+# Subtest: UT-29: Buyer records full invoice payment
+ok 29 - UT-29: Buyer records full invoice payment
+  ---
+  duration_ms: 0.565213
+  type: 'test'
+  ...
+# Subtest: UT-30: Reject partial and invalid payments
+ok 30 - UT-30: Reject partial and invalid payments
+  ---
+  duration_ms: 0.678549
+  type: 'test'
+  ...
+# Subtest: UT-31: Reject settlement before repayment
+ok 31 - UT-31: Reject settlement before repayment
+  ---
+  duration_ms: 0.641078
+  type: 'test'
+  ...
+# Subtest: UT-32: Reject settlement by another bank
+ok 32 - UT-32: Reject settlement by another bank
+  ---
+  duration_ms: 0.606091
+  type: 'test'
+  ...
+# Subtest: UT-33: Settle invoice and prevent refinancing
+ok 33 - UT-33: Settle invoice and prevent refinancing
+  ---
+  duration_ms: 0.735467
+  type: 'test'
+  ...
+# Subtest: UT-34: Paid invoice cannot receive financing
+ok 34 - UT-34: Paid invoice cannot receive financing
+  ---
+  duration_ms: 0.436789
+  type: 'test'
+  ...
+# Subtest: UT-35: Reject unauthorized payment recording
+ok 35 - UT-35: Reject unauthorized payment recording
+  ---
+  duration_ms: 0.520328
+  type: 'test'
+  ...
+# Subtest: UT-36: Prevent double financing of active invoice
+ok 36 - UT-36: Prevent double financing of active invoice
+  ---
+  duration_ms: 0.403987
+  type: 'test'
+  ...
+# Subtest: UT-37: Retrieve complete invoice lifecycle history
+ok 37 - UT-37: Retrieve complete invoice lifecycle history
+  ---
+  duration_ms: 1.318665
+  type: 'test'
+  ...
+# Subtest: UT-38: Rejected financing does not alter history
+ok 38 - UT-38: Rejected financing does not alter history
+  ---
+  duration_ms: 0.978127
+  type: 'test'
+  ...
+# Subtest: UT-39: Authorized participants can read history
+ok 39 - UT-39: Authorized participants can read history
+  ---
+  duration_ms: 1.100791
+  type: 'test'
+  ...
+# Subtest: UT-40: Reject unrecognized history requester
+ok 40 - UT-40: Reject unrecognized history requester
+  ---
+  duration_ms: 0.604989
+  type: 'test'
+  ...
+# Subtest: UT-41: Reject history query for nonexistent invoice
+ok 41 - UT-41: Reject history query for nonexistent invoice
+  ---
+  duration_ms: 0.565875
+  type: 'test'
+  ...
+# Subtest: UT-42: Close history iterator when query fails
+ok 42 - UT-42: Close history iterator when query fails
+  ---
+  duration_ms: 0.657008
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.867038

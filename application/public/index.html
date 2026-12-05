@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Invoice Financing</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.5;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 26px 5%;
+    border-bottom: 4px solid #2563eb;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #94a3b8;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    margin-bottom: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0f172a08;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.metric {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.value {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input, select, button {
+    font: inherit;
+    border-radius: 7px;
+    padding: 11px;
+}
+
+input, select {
+    width: 100%;
+    background: white;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+button {
+    border: 0;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+    margin-right: 8px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary {
+    background: #334155;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    background: #e2e8f0;
+}
+
+.good {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.warning {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.bad {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.info {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+#message {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+#message.good { background: #dcfce7; }
+#message.bad { background: #fee2e2; }
+#message.info { background: #dbeafe; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 11px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+td:first-child {
+    width: 34%;
+    color: #64748b;
+}
+
+pre {
+    padding: 16px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.history-entry {
+    border-left: 3px solid #2563eb;
+    padding: 10px 16px;
+    margin: 15px 0;
+    background: #f8fafc;
+    border-radius: 0 8px 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.history-entry h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.history-entry p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+footer {
+    padding: 24px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Blockchain Invoice Financing</h1>
+    <p>Double Financing Prevention System | Hyperledger Fabric</p>
+</header>
+
+<main>
+
+<section class="panel">
+    <h2>Network connection</h2>
+    <div class="grid">
+        <div>
+            <div class="label">HTTP API status</div>
+            <span id="health" class="status">Checking</span>
+        </div>
+        <div>
+            <div class="label">Channel</div>
+            <strong id="channel">—</strong>
+        </div>
+        <div>
+            <div class="label">Smart contract</div>
+            <strong id="chaincode">—</strong>
+        </div>
+        <div>
+            <div class="label">Application mode</div>
+            <strong id="mode">—</strong>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Participant and invoice selection</h2>
+
+    <form id="search-form">
+        <div class="grid">
+            <div>
+                <label for="participant">Participant</label>
+                <select id="participant">
+                    <option value="SUPPLIER-S">Supplier S</option>
+                    <option value="BUYER-B">Buyer B</option>
+                    <option value="BANK-A" selected>Bank A</option>
+                    <option value="BANK-B">Bank B</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="auth-token">
+                    Authentication token
+                </label>
+                <input id="auth-token"
+                       type="password"
+                       autocomplete="off"
+                       maxlength="64"
+                       placeholder="Participant token">
+            </div>
+
+            <div>
+                <label for="supplier">Supplier ID</label>
+                <input id="supplier"
+                       value="SUPPLIER-S" readonly>
+            </div>
+
+            <div>
+                <label for="invoice">Invoice ID</label>
+                <input id="invoice"
+                       list="known-invoices"
+                       value="INV-104"
+                       maxlength="64"
+                       required>
+
+                <datalist id="known-invoices">
+                    <option value="INV-104">
+                    <option value="INV-105">
+                    <option value="INV-106">
+                    <option value="INV-107">
+                    <option value="INV-108">
+                    <option value="INV-109">
+                </datalist>
+            </div>
+        </div>
+
+        <details>
+            <summary>
+                Cross-bank comparison credentials
+            </summary>
+
+            <div class="grid">
+                <div>
+                    <label for="bank-a-token">Bank A token</label>
+                    <input id="bank-a-token"
+                           type="password"
+                           autocomplete="off"
+                           maxlength="64">
+                </div>
+
+                <div>
+                    <label for="bank-b-token">Bank B token</label>
+                    <input id="bank-b-token"
+                           type="password"
+                           autocomplete="off"
+                           maxlength="64">
+                </div>
+            </div>
+        </details>
+
+        <button type="submit" id="load-button">
+            Retrieve invoice
+        </button>
+
+        <button type="button"
+                id="compare-button"
+                class="secondary">
+            Compare both banks
+        </button>
+    </form>
+
+    <p class="label">
+        Authenticated read-only access.
+        Cross-bank comparison requires both bank credentials.
+        Local academic prototype.
+    </p>
+</section>
+
+<div id="message" role="status" aria-live="polite">
+    Select a participant and retrieve an invoice.
+</div>
+
+<section class="panel" id="identity-panel" hidden>
+    <h2>Certificate-derived participant identity</h2>
+    <div class="grid" id="identity-grid"></div>
+</section>
+
+<div id="invoice-panel" hidden>
+
+<section class="panel">
+    <h2 id="invoice-title">Invoice overview</h2>
+    <div class="grid" id="metrics"></div>
+</section>
+
+<section class="panel">
+    <h2>Invoice details</h2>
+    <table>
+        <tbody id="invoice-details"></tbody>
+    </table>
+</section>
+
+<section class="panel">
+    <h2>Financing protection</h2>
+    <div id="protection"></div>
+    <p class="label">
+        Protection is enforced by the deployed smart
+        contract and Fabric transaction validation,
+        not by the dashboard.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Blockchain transaction history</h2>
+    <div id="history"></div>
+    <details>
+        <summary>View original history JSON</summary>
+        <pre id="history-json"></pre>
+    </details>
+</section>
+
+<section class="panel">
+    <details>
+        <summary>View original invoice JSON</summary>
+        <pre id="invoice-json"></pre>
+    </details>
+</section>
+
+</div>
+
+<section class="panel" id="comparison-panel" hidden>
+    <h2>Cross-organizational consistency</h2>
+    <div id="comparison-result"></div>
+</section>
+
+</main>
+
+<footer>
+    Academic blockchain prototype |
+    Read-only dashboard |
+    No real funds transferred
+</footer>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+
+    if (text !== undefined) {
+        node.textContent = String(text);
+    }
+
+    if (className) {
+        node.className = className;
+    }
+
+    return node;
+}
+
+function message(text, style = 'info') {
+    $('message').textContent = text;
+    $('message').className = style;
+}
+
+async function api(endpoint, parameters = {}, token = '') {
+    const query = new URLSearchParams(parameters);
+
+    const response = await fetch(
+        '/api/' + endpoint +
+        (query.size ? '?' + query.toString() : ''),
+        {
+            cache: 'no-store',
+            redirect: 'error',
+            headers: token
+                ? { Authorization: 'Bearer ' + token }
+                : {}
+        }
+    );
+
+    const body = await response.json();
+
+    if (!response.ok || body.success !== true) {
+        const detail = body.message || body.error;
+
+        throw new Error(
+            typeof detail === 'string'
+                ? detail
+                : 'HTTP ' + response.status +
+                  ': ' + JSON.stringify(body)
+        );
+    }
+
+    return body;
+}
+
+function money(amount, currency) {
+    if (amount === null || amount === undefined) {
+        return 'Not assigned';
+    }
+
+    const code = currency || 'TND';
+
+    const formatter = new Intl.NumberFormat('en', {
+        style: 'currency',
+        currency: code,
+        currencyDisplay: 'code'
+    });
+
+    const decimals =
+        formatter.resolvedOptions().maximumFractionDigits;
+
+    return formatter.format(
+        Number(amount) / Math.pow(10, decimals)
+    );
+}
+
+function statusStyle(value) {
+    if (['CONFIRMED', 'SETTLED', 'PAID',
+         'DISBURSED'].includes(value)) {
+        return 'good';
+    }
+
+    if (value === 'DISPUTED') {
+        return 'bad';
+    }
+
+    if (['PENDING', 'OUTSTANDING',
+         'UNFINANCED', 'NOT_DISBURSED'].includes(value)) {
+        return 'warning';
+    }
+
+    return 'info';
+}
+
+function statusBadge(value) {
+    return element(
+        'span', value,
+        'status ' + statusStyle(value)
+    );
+}
+
+function metric(parent, label, value) {
+    const card = element('div', undefined, 'metric');
+
+    card.append(
+        element('div', label, 'label'),
+        element('div', value ?? '—', 'value')
+    );
+
+    parent.append(card);
+}
+
+function detail(label, value, isStatus = false) {
+    const row = element('tr');
+    const key = element('td', label);
+    const cell = element('td');
+
+    if (isStatus) {
+        cell.append(statusBadge(value));
+    } else {
+        cell.textContent = value ?? 'Not assigned';
+    }
+
+    row.append(key, cell);
+    $('invoice-details').append(row);
+}
+
+async function health() {
+    try {
+        const result = await api('health');
+
+        $('health').textContent = 'API RUNNING';
+        $('health').className = 'status good';
+        $('channel').textContent = result.channel;
+        $('chaincode').textContent = result.chaincode;
+        $('mode').textContent = result.mode;
+    } catch (error) {
+        $('health').textContent = 'UNAVAILABLE';
+        $('health').className = 'status bad';
+
+        message(error.message, 'bad');
+    }
+}
+
+function renderIdentity(identity) {
+    const parent = $('identity-grid');
+    parent.replaceChildren();
+
+    metric(parent, 'Participant ID', identity.participantId);
+    metric(parent, 'Role', identity.role);
+    metric(parent, 'Organization MSP', identity.mspId);
+
+    $('identity-panel').hidden = false;
+}
+
+function renderInvoice(invoice) {
+    $('invoice-title').textContent =
+        'Invoice ' + invoice.invoiceId;
+
+    const parent = $('metrics');
+    parent.replaceChildren();
+
+    metric(parent, 'Invoice amount',
+        money(invoice.amountMinor, invoice.currency));
+
+    metric(parent, 'Financing advance',
+        money(invoice.advanceAmountMinor, invoice.currency));
+
+    metric(parent, 'Financing institution',
+        invoice.financedBy || 'None');
+
+    metric(parent, 'Financing status',
+        invoice.financingStatus);
+
+    $('invoice-details').replaceChildren();
+
+    detail('Invoice ID', invoice.invoiceId);
+    detail('Supplier', invoice.supplierId);
+    detail('Buyer', invoice.buyerId);
+    detail('Currency', invoice.currency);
+    detail('Issue date', invoice.issueDate);
+    detail('Due date', invoice.dueDate);
+    detail('Confirmation', invoice.confirmationStatus, true);
+    detail('Financing', invoice.financingStatus, true);
+    detail('Disbursement', invoice.disbursementStatus, true);
+    detail('Payment', invoice.paymentStatus, true);
+    detail('Financing record ID', invoice.financingRecordId);
+    detail('Last action', invoice.lastAction);
+    detail('Last updated by', invoice.lastUpdatedBy);
+
+    const protection = $('protection');
+    protection.replaceChildren();
+
+    if (
+        invoice.financingRecordId != null ||
+        ['APPROVED', 'ACTIVE', 'SETTLED']
+            .includes(invoice.financingStatus)
+    ) {
+        protection.append(element(
+            'span',
+            'EXISTING FINANCING — REFINANCING BLOCKED',
+            'status good'
+        ));
+
+        protection.append(element(
+            'p',
+            'Original financing institution: ' +
+            (invoice.financedBy || 'Unknown')
+        ));
+    } else if (
+        invoice.confirmationStatus !== 'CONFIRMED'
+    ) {
+        protection.append(element(
+            'span',
+            'NOT ELIGIBLE FOR FINANCING',
+            'status warning'
+        ));
+    } else if (invoice.paymentStatus !== 'OUTSTANDING') {
+        protection.append(element(
+            'span',
+            'PAYMENT ALREADY RECORDED',
+            'status warning'
+        ));
+    } else if (invoice.financingStatus === 'REQUESTED') {
+        protection.append(element(
+            'span',
+            'AWAITING BANK APPROVAL',
+            'status info'
+        ));
+    } else {
+        protection.append(element(
+            'span',
+            'NO EXISTING FINANCING ARRANGEMENT',
+            'status info'
+        ));
+    }
+
+    $('invoice-json').textContent =
+        JSON.stringify(invoice, null, 2);
+}
+
+function renderHistory(data) {
+    const parent = $('history');
+    parent.replaceChildren();
+
+    $('history-json').textContent =
+        JSON.stringify(data, null, 2);
+
+    const entries = Array.isArray(data)
+        ? data
+        : data.history ||
+          data.records ||
+          data.entries ||
+          data.modifications;
+
+    if (!Array.isArray(entries)) {
+        parent.append(element(
+            'p',
+            'History retrieved. See the original JSON below.'
+        ));
+
+        return;
+    }
+
+    parent.append(element(
+        'p',
+        'Historical modifications: ' + entries.length
+    ));
+
+    entries.forEach((entry, index) => {
+        let value =
+            entry.invoice ||
+            entry.value ||
+            entry.record ||
+            entry.state ||
+            entry;
+
+        if (typeof value === 'string') {
+            try {
+                value = JSON.parse(value);
+            } catch {
+                value = {};
+            }
+        }
+
+        value = value || {};
+
+        const card = element(
+            'article', undefined, 'history-entry'
+        );
+
+        card.append(element(
+            'h3',
+            (index + 1) + '. ' +
+            (value.lastAction ||
+             entry.lastAction ||
+             'Historical modification')
+        ));
+
+        card.append(element(
+            'p',
+            'Participant: ' +
+            (value.lastUpdatedBy || '—')
+        ));
+
+        card.append(element(
+            'p',
+            'Transaction ID: ' +
+            (entry.txId || entry.transactionId || '—')
+        ));
+
+        card.append(element(
+            'p',
+            'Confirmation: ' +
+            (value.confirmationStatus || '—') +
+            ' | Financing: ' +
+            (value.financingStatus || '—') +
+            ' | Payment: ' +
+            (value.paymentStatus || '—')
+        ));
+
+        parent.append(card);
+    });
+}
+
+function selected() {
+    return {
+        participant: $('participant').value,
+        supplierId: $('supplier').value,
+        invoiceId: $('invoice').value.trim()
+    };
+}
+
+function busy(value) {
+    $('load-button').disabled = value;
+    $('compare-button').disabled = value;
+    $('participant').disabled = value;
+    $('auth-token').disabled = value;
+    $('bank-a-token').disabled = value;
+    $('bank-b-token').disabled = value;
+    $('invoice').disabled = value;
+}
+
+async function loadInvoice() {
+    busy(true);
+
+    $('invoice-panel').hidden = true;
+    $('identity-panel').hidden = true;
+    $('comparison-panel').hidden = true;
+
+    message('Retrieving live blockchain records...');
+
+    try {
+        const parameters = selected();
+        const token = $('auth-token').value.trim();
+
+        if (!token) {
+            throw new Error('Authentication token required.');
+        }
+
+        const identity = await api('identity', {
+            participant: parameters.participant
+        }, token);
+
+        renderIdentity(identity.data);
+
+        const [invoice, history] = await Promise.all([
+            api('invoice', parameters, token),
+            api('history', parameters, token)
+        ]);
+
+        renderInvoice(invoice.data);
+        renderHistory(history.data);
+
+        $('invoice-panel').hidden = false;
+
+        message(
+            'SUCCESS: Invoice and history retrieved ' +
+            'from the blockchain.',
+            'good'
+        );
+    } catch (error) {
+        message(error.message, 'bad');
+    } finally {
+        busy(false);
+    }
+}
+
+function canonical(value) {
+    if (Array.isArray(value)) {
+        return value.map(canonical);
+    }
+
+    if (value && typeof value === 'object') {
+        return Object.fromEntries(
+            Object.keys(value).sort().map(
+                key => [key, canonical(value[key])]
+            )
+        );
+    }
+
+    return value;
+}
+
+function equal(a, b) {
+    return JSON.stringify(canonical(a)) ===
+           JSON.stringify(canonical(b));
+}
+
+async function compareBanks() {
+    busy(true);
+
+    $('comparison-panel').hidden = true;
+
+    message('Comparing Org1 and Org2 blockchain records...');
+
+    try {
+        const base = selected();
+
+        const tokenA = $('bank-a-token').value.trim();
+        const tokenB = $('bank-b-token').value.trim();
+
+        if (!tokenA || !tokenB) {
+            throw new Error(
+                'Both bank authentication tokens are required.'
+            );
+        }
+
+        const a = { ...base, participant: 'BANK-A' };
+        const b = { ...base, participant: 'BANK-B' };
+
+        const [stateA, stateB, historyA, historyB] =
+            await Promise.all([
+                api('invoice', a, tokenA),
+                api('invoice', b, tokenB),
+                api('history', a, tokenA),
+                api('history', b, tokenB)
+            ]);
+
+        const statesMatch =
+            equal(stateA.data, stateB.data);
+
+        const historiesMatch =
+            equal(historyA.data, historyB.data);
+
+        const pass = statesMatch && historiesMatch;
+
+        const parent = $('comparison-result');
+        parent.replaceChildren();
+
+        parent.append(
+            element('h3', base.invoiceId),
+            element('p',
+                'Bank A (Org1MSP) vs Bank B (Org2MSP)'),
+            element('p',
+                'Invoice state: ' +
+                (statesMatch ? 'IDENTICAL' : 'DIFFERENT')),
+            element('p',
+                'Transaction history: ' +
+                (historiesMatch ? 'IDENTICAL' : 'DIFFERENT')),
+            element('span',
+                pass ? 'CONSISTENCY VERIFIED' : 'MISMATCH',
+                'status ' + (pass ? 'good' : 'bad'))
+        );
+
+        $('comparison-panel').hidden = false;
+
+        message(
+            pass
+                ? 'SUCCESS: Both organizations agree.'
+                : 'ERROR: Organization records differ.',
+            pass ? 'good' : 'bad'
+        );
+    } catch (error) {
+        message(error.message, 'bad');
+    } finally {
+        busy(false);
+    }
+}
+
+$('participant').addEventListener('change', () => {
+    $('auth-token').value = '';
+
+    $('identity-panel').hidden = true;
+    $('invoice-panel').hidden = true;
+    $('comparison-panel').hidden = true;
+
+    for (const id of [
+        'identity-grid', 'metrics', 'invoice-details',
+        'protection', 'history', 'history-json',
+        'invoice-json', 'comparison-result'
+    ]) {
+        $(id).replaceChildren();
+    }
+
+    message('Enter the selected participant token.');
+});
+
+$('search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    loadInvoice();
+});
+
+$('compare-button').addEventListener(
+    'click', compareBanks
+);
+
+health();
+</script>
+
+</body>
+</html>

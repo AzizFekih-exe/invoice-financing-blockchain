@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "participantIdentitiesVerified": 4,
+  "invoicesVerified": 6,
+  "invoiceQueriesPassed": 12,
+  "historyQueriesPassed": 12,
+  "httpErrorTestsPassed": 5,
+  "totalHttpRequestsVerified": 34,
+  "distributedStateConsistent": true,
+  "blockchainPreserved": true,
+  "blockchainHeight": 34,
+  "newBlockchainTransactions": 0
+}

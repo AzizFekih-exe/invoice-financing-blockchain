@@ -1,0 +1,55 @@
+{
+  "networkType": "Permissioned consortium prototype",
+  "fabricVersion": "2.5.16",
+  "fabricCAVersion": "1.5.17",
+  "channelName": "invoicechannel",
+  "chaincodeName": "invoice",
+  "chaincodeVersion": "1.0",
+  "chaincodeSequence": 1,
+  "chaincodeLanguage": "javascript",
+  "packageLabel": "invoice_1.0",
+  "initializationRequired": false,
+  "endorsementPolicy": "AND('Org1MSP.peer','Org2MSP.peer')",
+  "orderer": {
+    "endpoint": "localhost:7050",
+    "hostname": "orderer.example.com"
+  },
+  "organizations": [
+    {
+      "mspId": "Org1MSP",
+      "peerEndpoint": "localhost:7051",
+      "peerHostname": "peer0.org1.example.com"
+    },
+    {
+      "mspId": "Org2MSP",
+      "peerEndpoint": "localhost:9051",
+      "peerHostname": "peer0.org2.example.com"
+    }
+  ],
+  "participants": [
+    {
+      "participantId": "SUPPLIER-S",
+      "enrollmentId": "supplierS",
+      "role": "supplier",
+      "mspId": "Org1MSP"
+    },
+    {
+      "participantId": "BUYER-B",
+      "enrollmentId": "buyerB",
+      "role": "buyer",
+      "mspId": "Org2MSP"
+    },
+    {
+      "participantId": "BANK-A",
+      "enrollmentId": "bankA",
+      "role": "bank",
+      "mspId": "Org1MSP"
+    },
+    {
+      "participantId": "BANK-B",
+      "enrollmentId": "bankB",
+      "role": "bank",
+      "mspId": "Org2MSP"
+    }
+  ]
+}

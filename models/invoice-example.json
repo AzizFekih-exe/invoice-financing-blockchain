@@ -1,0 +1,16 @@
+{
+  "invoiceId": "INV-104",
+  "supplierId": "SUPPLIER-S",
+  "buyerId": "BUYER-B",
+  "amountMinor": 10000000,
+  "currency": "TND",
+  "issueDate": "2026-12-03",
+  "dueDate": "2027-02-01",
+  "confirmationStatus": "PENDING",
+  "financingStatus": "UNFINANCED",
+  "financingRecordId": null,
+  "financedBy": null,
+  "advanceAmountMinor": null,
+  "disbursementStatus": "NOT_DISBURSED",
+  "paymentStatus": "OUTSTANDING"
+}
